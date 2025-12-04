@@ -76,12 +76,17 @@ This means every item can be traced back to exactly one row in the original spre
 ## Code Structure
 ```text
 src/
-  main.py              # Entry point: read CSV, build items, write QuickStatements
-  mapping_config.json  # Column → property mappings and roles
-  split_authors.py     # Helper: split author strings into multiple names
-  wikidata_item.py     # Class representing a candidate Wikidata item
+  run_demo.py          # Main entry point: loads the CSV, runs the workflow, and writes QS previews
+  qs_preview_one.py    # Generate QuickStatements for a single row (useful for debugging)
+  qs_preview_all.py    # Generate QuickStatements for multiple/all rows in the dataset
+  reconcile_wikidata.py# Optional reconciliation helpers for matching names or strings to Wikidata items
+  __init__.py          # Marks the directory as a Python package
+  __pycache__/         # Auto-generated Python cache files (ignored in Git)
+
 data/
-  examples/
-    sample_input.csv   # Small sample of the real spreadsheet
-docs/
-  data_model.md        # Detailed explanation of the column/property mapping
+  sample_biblio.csv    # Example input CSV used for testing the workflow
+  preview_one.qs       # QuickStatements preview for a single record
+  preview_5.qs         # QuickStatements preview for the first five records
+  preview_all.qs       # QuickStatements preview for the full dataset
+
+venv/                  # Local Python virtual environment (ignored by Git; not part of the project code)
